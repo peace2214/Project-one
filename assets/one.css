@@ -1,0 +1,596 @@
+* {
+    list-style-type: none;
+    text-decoration: none;
+    padding: 0px;
+    margin: 0px;
+    box-sizing: border-box;
+}
+
+/* header section */
+header {
+    width: 100%;
+    height: 70px;
+    align-items: center;
+    justify-content: space-between;
+    display: flex;
+    top: 0;
+    left: 0;
+    position: fixed;
+    box-sizing: border-box;
+    z-index: 9999;
+    padding: 0 20px;
+    background-color: #ccc;
+}
+
+nav a {
+    color: black;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 18px;
+    font-weight: 200;
+    padding: 10px;
+}
+
+/* hero section */
+.home {
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 0px;
+}
+
+.difficult {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+}
+
+.capcut {
+    position: absolute;
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    padding: 10px;
+    z-index: 1000;
+    bottom: 40%;
+    left: 30%;
+}
+
+.capcut h1 {
+    text-align: center;
+}
+
+.caption h1 {
+    font-size: 20px;
+}
+
+.caption {
+    position: absolute;
+    bottom: 100px;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    padding: 10px;
+    z-index: 1000;
+
+}
+
+.slide {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    transition: opacity 2s ease-in-out;
+}
+
+.slide.active {
+    opacity: 1;
+    z-index: 2;
+}
+
+.slide.active .capcut {
+    opacity: 1;
+}
+
+.capcut {
+    opacity: 1;
+    transition: opacity 2s ease-in-out;
+}
+
+/* for all hero img */
+.wines img {
+    width: 100%;
+    height: 100vh;
+    object-fit: cover;
+    background-color: black;
+    filter: brightness(60%);
+}
+
+.wines {
+    position: relative;
+}
+
+
+/* celebrating section */
+.creating h1 {
+    margin-top: 60px;
+    font-family: 'Great Vibes', cursive;
+    font-weight: 200;
+    font-size: 25px;
+    color: red;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.creating p {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 15px;
+    font-weight: 200;
+    text-align: center;
+}
+
+.creating button {
+    display: block;
+    margin: 0 auto;
+    margin-top: 10px;
+    padding: 10px;
+    border-color: rgb(243, 115, 115);
+}
+
+.creating button p {
+    color: red;
+    font-weight: 100;
+    font-size: 15px;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+
+/* pictures for home and gallery */
+.home-pictures {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 50px;
+    
+}
+
+.pictures {
+    position: relative;
+}
+
+.pictures img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    aspect-ratio: 16/9;   
+}
+
+.hover-text {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 90%;
+    max-width: 500px;
+    height: auto;
+    padding: 15px;
+    background: black;
+    color: white;
+    font-size: 16px;
+    opacity: 0;
+    transition: transform 0.4s linear, opacity 0.4s linear;
+}
+
+.hover-text h2 {
+    margin: 20px;
+    text-align: center;
+    font-size: 30px;
+}
+
+hr {
+    margin-left: 20px;
+    width: 90px;
+}
+
+.hover-text p {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 20px;
+    padding: 20px;
+}
+
+.pictures:hover .hover-text {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+.index {
+    font-size: 20px;
+    font-weight: 500;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* gallery */
+.album {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.album img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    transition: transform 3s ease;
+}
+.album img:hover{
+    transform: scale(1.05);
+}
+.modal{
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.9);
+    justify-content: center;
+    align-items: center;
+}
+.modal img{
+    max-width: 90vw;
+    max-height: 90vh;
+    object-fit: contain;
+}
+
+/* stops
+
+
+/* About us */
+.space {
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-size: 40px;
+    font-weight: 800;
+    text-align: center;
+    margin-top: 10px;
+    padding: 20px;
+
+}
+
+.introduction {
+    display: flex;
+    flex-direction: row;
+    gap: 40px;
+    margin: 20px;
+    z-index: 1;
+}
+
+.aboutpictures img {
+    width: 100%;
+    height: 100%;
+    margin-top: 10px;
+    object-fit: cover;
+
+}
+
+.about {
+    margin-top: 10px;
+}
+
+.about p {
+    font-size: 25px;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-weight: 300;   
+}
+
+
+
+/* contact us */
+.error {
+    color: red;
+    font-size: 12px;
+    display: block;
+}
+.field{
+   margin-bottom: 14px;
+}
+.writeup {
+    position: absolute;
+    bottom: 50px;
+    color: white;
+    text-align: center;
+    top: 50%;
+    font-size: 25px;
+}
+
+.contact {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    gap: 10px;
+    margin-bottom: 60px;
+}
+
+.call {
+    padding-top: 60px;
+    padding-bottom: 60px;
+
+}
+
+.call h2 {
+    font-family: 'Great Vibes', cursive;
+    font-weight: 200;
+    font-size: 25px;
+}
+
+.call p {
+    font-family: 'Great Vibes', cursive;
+    font-weight: 100;
+    font-size: 15px;
+}
+
+.knowus {
+    text-align: center;
+}
+
+.knowus h1 {
+    font-family: 'Great Vibes', cursive;
+    font-weight: 100;
+    font-size: 30px;
+}
+
+.knowus p {
+    font-family: 'Great Vibes', cursive;
+    font-weight: 100;
+    font-size: 15px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+.knowus span {
+    font-family: 'Great Vibes', cursive;
+    font-weight: 700;
+    font-size: 10px;
+}
+
+.holder {
+    background-color: rgb(224, 223, 221);
+}
+
+
+.holding {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+.text {
+    margin-top: 30px;
+    padding: 0 20px;
+    width: 100%;
+}
+
+.text input {
+    flex: 1;
+    padding: 20px;
+    width: 100%;
+    margin-bottom: 20px;
+    border: none;
+    outline: none;
+    border-radius: 8px;
+}
+.flex{
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    padding: 0 20px;
+}
+.flex textarea {
+    width: 50%;
+    border: none;
+    padding: 20px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+}
+
+.flex button {
+    background-color: black;
+    color: white;
+    border: none;
+    font-size: 20px;
+    padding: 10px 20px;
+}
+
+/* our services */
+.service {
+    width: 100%;
+    background: linear-gradient(#6f6d69, rgb(247, 235, 235), #6f6d69, red);
+    background-color: rgb(189, 188, 188);
+}
+
+.capris {
+    position: absolute;
+    color: white;
+    margin-left: 250px;
+    font-size: 30px;
+    bottom: 10px;
+
+}
+
+.events {
+    margin-top: 40px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.events h1 {
+    font-family: 'Courier New', Courier, monospace;
+    color: black;
+    font-size: 30px;
+}
+
+.asset {
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
+}
+
+.intimate {
+    display: flex;
+    gap: 30px;
+    align-items: stretch;
+}
+
+.assets img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.assets{
+    flex: 1;
+}
+.gathers p {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 30px;
+    font-weight: 200;
+    line-height: 1.6;
+}
+.gathers{
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding: 20px;
+}
+
+
+
+/* before footer */
+.create h1 {
+    padding-top: 40px;
+    font-family: 'Great Vibes', cursive;
+    font-weight: 200;
+    font-size: 25px;
+    color: red;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.create p {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 17px;
+    font-weight: 200;
+    text-align: center;
+}
+
+.create {
+    background-color: rgb(227, 228, 230);
+    height: 300px;
+}
+
+
+/* copyright */
+.bliss {
+    padding-top: 40px;
+    padding-bottom: 20px;
+    width: 100%;
+    max-width: 1600px;
+    background-color: rgb(227, 228, 230);
+}
+
+.find {
+    display: flex;
+    justify-content: space-around;
+}
+
+
+
+
+/* footer */
+.foot {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    background-color: black;
+}
+
+.footer {
+    display: flex;
+    flex-direction: row;
+    color: white;
+    padding: 30px;
+    gap: 10px;
+}
+
+.footer button {
+    padding: 10px;
+    background-color: black;
+    color: white;
+    padding: 20px;
+    border: 1px solid white;
+}
+
+.down a {
+    font-size: 30px;
+    color: black;
+}
+
+@media screen and (max-width: 768px) {
+    .intimate{
+        flex-direction: column;
+    }
+    .assets img{
+        height: 300px;
+    }
+}
+@media screen and (max-width: 521px) {
+   .find{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+   }
+   .footer{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+   }
+}
+/* for home picturee */
+@media (min-width: 768px) {
+    .home-pictures{
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media (min-width: 1024px) {
+    .home-pictures{
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* header */
+@media (min-width: 768px) {
+    .home-pictures{
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media (min-width: 1024px) {
+    .home-pictures{
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+@media (max-width: 990px) {
+    .introduction{
+        display: flex;
+        flex-direction: column;
+        text-align: justify;
+    }
+}
+/* contact */
+@media (max-width: 650px) {
+    .holding{
+        flex-direction: column;
+    }
+    .flex textarea{
+        width: 100%;
+    }
+    .contact{
+        display: block;
+    }
+
+}
+   
+ 
